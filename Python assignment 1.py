@@ -1,5 +1,5 @@
 import random
-
+import time
 def Diff_decision (): # Fucntion lets user pick difficulty until satisfied.
     pick = input('') 
     if pick == '1':
@@ -17,32 +17,53 @@ def Diff_decision (): # Fucntion lets user pick difficulty until satisfied.
     else:
         print ('invalid input try again')
     Diff_decision ()
-def Questions (): #defines the random integers allowed for each difficulty
-    num1=random.randint(1,largest_number)
-    num2=random.randint(1,largest_number)
+
+
+
+def create_question (z):
+    if Q_num == z:
+        print('Challenge Question')
+        num1=random.randint(max_num,int(max_num*2))
+        num2=random.randint(max_num,int(max_num*2))
+    else:
+        num1=random.randint(int(max_num/2),max_num)
+        num2=random.randint(int(max_num/2),max_num)
+        
     plus_minus= random.randint(1,2)
     if plus_minus == 1:
         print('what is' ,num1,'+',num2,'?')
-        correct_num = str(num1+num2) #provides solution for addition of num1 and num2
+        return str(num1+num2)#provides solution for addition of num1 and num2
     else:
         print('what is' ,num1,'-',num2,'?')
-        correct_num = str(num1-num2) #provides solution for subtraction of num1 and num2 
-    user_input =input('')
-    if user_input == correct_num:
-        print('correct')
-    else:
-        print('incorrect')
-#Note the str was crucial as when you would input negative(-) solution it would read one as int and one as str hence the str function to make them both read by computer to align with correct sln 
-        
+        return str(num1-num2)
     
+
+
+
+
+def ask_question (z):
+    correct = create_question (z)
+    Initial_time = time.time ()
+    user_input = input ('')
+    Final_time = time.time ()
+    if correct == user_input:
+        print('correct answer')
+    else:
+        print('incorrect answer')
+    return (1,int(Final_time - Initial_time))
+
+
+
+
+
 
 print('Bens Maths Test') # creates Test Title and difficulty
 print('Select a difficulty:')
 print('1) Easy')
 print('2) Medium')
 print('3) Hard')
-Q_num,largest_number =Diff_decision () #Repeats question function for given range of the difficulty
-for z in range (0,Q_num):
-    Questions ()
-
-
+Q_num,max_num =Diff_decision () #Repeats question function for given range of the difficulty
+for z in range (1,Q_num+1):
+    ask_question (z)
+#Change in code due to not following instructions so had to rework some of it to be closer in allignment with assignment guideline.
+#This is a note for marker to clarify why the changes... I just didnt read it properly and made myself more work :(
